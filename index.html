@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Chilai Kalan — A Kashmiri Winter Tale</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #06060f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 12px;
+      font-family: monospace;
+    }
+
+    canvas#c {
+      /* 3× integer scaling: 256×240 → 768×720 */
+      width: 768px;
+      height: 720px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      display: block;
+      border: 2px solid #18324a;
+    }
+
+    /* Touch controls — hidden on non-touch, shown on narrow screens */
+    #controls {
+      display: none;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .ctrl-row { display: flex; gap: 8px; }
+
+    button.ctrl {
+      width: 52px; height: 52px;
+      background: rgba(30,50,80,0.8);
+      border: 2px solid #18324a;
+      color: #9fe0f0;
+      font-size: 20px;
+      border-radius: 6px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+    }
+    button.ctrl:active { background: rgba(60,100,140,0.9); }
+
+    @media (max-width: 800px) {
+      canvas#c { width: 100vw; height: auto; }
+      #controls { display: flex; }
+    }
+
+    #info {
+      color: #44446a;
+      font-size: 11px;
+      text-align: center;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="c" width="256" height="240"></canvas>
+
+  <!-- On-screen touch controls (hidden on desktop) -->
+  <div id="controls">
+    <div class="ctrl-row">
+      <button class="ctrl" id="btn-up">▲</button>
+    </div>
+    <div class="ctrl-row">
+      <button class="ctrl" id="btn-left">◀</button>
+      <button class="ctrl" id="btn-down">▼</button>
+      <button class="ctrl" id="btn-right">▶</button>
+    </div>
+    <div class="ctrl-row">
+      <button class="ctrl" id="btn-attack" title="Throw ember (Z)">🔥</button>
+      <button class="ctrl" id="btn-interact" title="Talk / Interact (X)">💬</button>
+    </div>
+  </div>
+
+  <div id="info">
+    Arrows / WASD · Move &nbsp;|&nbsp;
+    Z · Throw Ember &nbsp;|&nbsp;
+    X / Enter · Talk
+  </div>
+
+  <!-- Load order matters: core defines K, audio/sprites/maps/entity extend it, game boots last -->
+  <script src="js/core.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/entity.js"></script>
+  <script src="js/game.js"></script>
+
+</body>
+</html>
